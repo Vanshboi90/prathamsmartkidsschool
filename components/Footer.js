@@ -1,6 +1,6 @@
 'use client'
 
-import { Instagram } from 'lucide-react'
+import { Instagram, Youtube } from 'lucide-react'
 import styles from './Footer.module.css'
 
 export default function Footer() {
@@ -14,7 +14,7 @@ export default function Footer() {
     }
 
     return (
-        <footer className={styles.footer}>
+        <footer id="footer" className={styles.footer}>
             <div className={styles.container}>
                 <div className={styles.content}>
                     {/* Brand Section */}
@@ -24,15 +24,26 @@ export default function Footer() {
                         <p className={styles.description}>
                             Building brighter futures for children since 2012 in Bhosari, Pune.
                         </p>
-                        <a
-                            href="https://www.instagram.com/kamalbhume/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.socialLink}
-                        >
-                            <Instagram size={24} />
-                            <span>Follow us on Instagram</span>
-                        </a>
+                        <div className={styles.socialLinks}>
+                            <a
+                                href="https://www.instagram.com/kamalbhume"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.socialLink}
+                            >
+                                <Instagram size={24} />
+                                <span>Follow us on Instagram</span>
+                            </a>
+                            <a
+                                href="https://www.youtube.com/@PrathamSmartKidsSchool"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.youtubeLink}
+                            >
+                                <Youtube size={24} />
+                                <span>Subscribe on YouTube</span>
+                            </a>
+                        </div>
                     </div>
 
                     {/* Quick Links */}

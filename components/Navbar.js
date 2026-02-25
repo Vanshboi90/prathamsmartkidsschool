@@ -56,6 +56,7 @@ export default function Navbar() {
         { name: 'About Us', id: 'about' },
         { name: 'Programs', id: 'programs' },
         { name: 'Contact', id: 'contact' },
+        { name: 'Socials', id: 'footer' },
     ]
 
     return (
