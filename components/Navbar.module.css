@@ -1,0 +1,210 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: rgba(255, 248, 240, 0.95);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    padding: 1rem 0;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    padding: 0.75rem 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logoImage {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.logoTextGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logoText {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    line-height: 1;
+}
+
+.logoSubtext {
+    font-size: 0.75rem;
+    color: var(--color-warm-coral);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 0.25rem;
+}
+
+.navLinks {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.navLink {
+    background: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-sunshine-yellow), var(--color-warm-coral));
+    transition: width 0.3s ease;
+}
+
+.navLink:hover {
+    color: var(--color-warm-coral);
+}
+
+.navLink:hover::after {
+    width: 100%;
+}
+
+.ctaButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--color-sunshine-yellow), var(--color-warm-coral));
+    color: var(--color-text-dark);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.ctaButton:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.menuToggle {
+    display: none;
+    background: none;
+    color: var(--color-text-dark);
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.3s ease;
+}
+
+.menuToggle:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.mobileMenu {
+    display: none;
+    position: relative;
+    z-index: 999;
+    pointer-events: auto;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+
+    .navLinks,
+    .ctaButton {
+        display: none;
+    }
+
+    .menuToggle {
+        display: block;
+    }
+
+    .mobileMenu {
+        display: block;
+        overflow: hidden;
+    }
+
+    .mobileNavLinks {
+        list-style: none;
+        padding: 1rem 2rem;
+        background-color: var(--color-white);
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        pointer-events: auto;
+        position: relative;
+        z-index: 1000;
+    }
+
+    .mobileNavLink {
+        display: block;
+        padding: 1rem 0;
+        background: none;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--color-text-dark);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .mobileNavLink:hover {
+        color: var(--color-warm-coral);
+    }
+
+    .mobileNavLink:active {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .mobileCtaButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        background: linear-gradient(135deg, var(--color-sunshine-yellow), var(--color-warm-coral));
+        color: var(--color-text-dark);
+        font-weight: 600;
+        border-radius: var(--radius-full);
+        margin-top: 1rem;
+        box-shadow: var(--shadow-md);
+        cursor: pointer;
+    }
+
+    .logoText {
+        font-size: 1.25rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+}
