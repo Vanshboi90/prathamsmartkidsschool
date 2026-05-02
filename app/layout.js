@@ -1,5 +1,6 @@
 import { Open_Sans, Poppins } from 'next/font/google'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
 
 const openSans = Open_Sans({
     subsets: ['latin'],
@@ -36,7 +37,10 @@ export default function RootLayout({ children }) {
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <link rel="icon" href="/logo1.ico" />
             </head>
-            <body>{children}</body>
+            <body>
+                {children}
+                <Analytics />
+            </body>
         </html>
     )
 }
