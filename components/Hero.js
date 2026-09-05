@@ -63,8 +63,8 @@ export default function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.8, duration: 0.8 }}
                     >
-                        <button onClick={scrollToContact} className={styles.primaryBtn}>
-                            <span>Enroll Now</span>
+                        <button onClick={scrollToContact} className={styles.primaryBtn} aria-label="Enquire Now about preschool admissions">
+                            <span>Enquire Now</span>
                             <ArrowRight size={20} />
                         </button>
                         <button onClick={scrollToAbout} className={styles.secondaryBtn}>

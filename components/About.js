@@ -9,15 +9,15 @@ import Image from 'next/image'
 export default function About() {
     const images = [
         { src: '/1.jpeg', caption: 'Annual Day' },
-        { src: '/01.jpeg', caption: 'Acadmic work' },
+        { src: '/01.jpeg', caption: 'Academic Work' },
         { src: '/2.jpeg', caption: 'Palkhi Sohla' },
-        { src: '/3.jpeg', caption: 'Dandiya Program' },
-        { src: '/4.jpeg', caption: 'Story Time (janmastami)' },
-        { src: '/5.jpeg', caption: 'Shivaji jaynti ' },
+        { src: '/3.jpeg', caption: 'Dandiya Celebration' },
+        { src: '/4.jpeg', caption: 'Story Time (Janmashtami)' },
+        { src: '/5.jpeg', caption: 'Shivaji Jayanti Celebration' },
         { src: '/6.jpeg', caption: 'Outdoor Fun (Christmas)' },
         { src: '/7.jpeg', caption: 'Group Activity' },
-        { src: '/8.jpeg', caption: 'Yoga and meditation' },
-        { src: '/9.jpeg', caption: 'Art & Craft (Greean day)' },
+        { src: '/8.jpeg', caption: 'Yoga & Meditation' },
+        { src: '/9.jpeg', caption: 'Art & Craft (Green Day)' },
         { src: '/02.jpeg', caption: 'Drawing Class' },
         { src: '/03.jpeg', caption: 'Creative Play' },
     ]

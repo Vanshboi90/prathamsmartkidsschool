@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { Menu, X, Phone } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import styles from './Navbar.module.css'
 
 export default function Navbar() {
@@ -20,35 +21,33 @@ export default function Navbar() {
 
     const scrollToSection = (e, id) => {
         if (e) {
-            e.preventDefault();
-            e.stopPropagation();
+            e.preventDefault()
+            e.stopPropagation()
         }
 
-        console.log('Click detected! Scrolling to:', id);
-
         // Close menu immediately
-        setIsOpen(false);
+        setIsOpen(false)
+
+        // Check if we are on another page (like /terms or /privacy)
+        if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+            window.location.href = `/#${id}`
+            return
+        }
 
         // Small delay to let menu close animation start
         setTimeout(() => {
-            const element = document.getElementById(id);
-            console.log('Target element:', element);
-
+            const element = document.getElementById(id)
             if (element) {
-                const navbarHeight = 80;
-                const elementPosition = element.offsetTop;
-                const offsetPosition = elementPosition - navbarHeight;
-
-                console.log('Scrolling to position:', offsetPosition);
+                const navbarHeight = 80
+                const elementPosition = element.offsetTop
+                const offsetPosition = elementPosition - navbarHeight
 
                 window.scrollTo({
                     top: offsetPosition,
                     behavior: 'smooth'
-                });
-            } else {
-                console.error('Element not found with ID:', id);
+                })
             }
-        }, 100);
+        }, 100)
     }
 
     const navLinks = [
@@ -63,7 +62,7 @@ export default function Navbar() {
         <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
             <div className={styles.container}>
                 {/* Logo */}
-                <div className={styles.logo}>
+                <Link href="/" className={styles.logo} aria-label="Pratham Smart Kids Home">
                     <Image
                         src="/logo1.png"
                         alt="Pratham Smart Kids Logo"
@@ -76,7 +75,7 @@ export default function Navbar() {
                         <span className={styles.logoText}>Pratham Smart Kids</span>
                         <span className={styles.logoSubtext}>Education for everyone</span>
                     </div>
-                </div>
+                </Link>
 
                 {/* Desktop Navigation */}
                 <ul className={styles.navLinks}>

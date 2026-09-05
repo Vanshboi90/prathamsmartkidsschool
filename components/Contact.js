@@ -80,7 +80,7 @@ export default function Contact() {
                 >
                     <h2 className={styles.title}>Get in Touch</h2>
                     <p className={styles.subtitle}>
-                        Ready to enroll your child? Contact us today!
+                        Have questions or interested in admissions? Send us an enquiry below!
                     </p>
                 </motion.div>
 
@@ -101,7 +101,7 @@ export default function Contact() {
                                     <MapPin size={24} />
                                 </div>
                                 <div>
-                                    <a href="https://maps.app.goo.gl/3TgCmfMgrPNbLdvU8">
+                                    <a href="https://maps.app.goo.gl/3TgCmfMgrPNbLdvU8" target="_blank" rel="noopener noreferrer">
                                         <h4>Address</h4>
                                         <p>Shri Krishna Park, Sant Tukaram Nagar,<br />Bhosari, Pune - 411039</p>
                                         <p className={styles.landmark}>Opposite Aggarwal Traders</p>
@@ -144,7 +144,7 @@ export default function Contact() {
                         {/* Quick Action Buttons */}
                         <div className={styles.quickActions}>
                             <a
-                                href="https://wa.me/919420201438?text=Hi, I would like to know more about admissions at Pratham Smart Kids"
+                                href="https://wa.me/919420201438?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20admissions%20at%20Pratham%20Smart%20Kids"
                                 className={styles.whatsappBtn}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -165,11 +165,10 @@ export default function Contact() {
                                 width="100%"
                                 height="350"
                                 style={{ border: 0, borderRadius: 'var(--radius-md)' }}
-                                allowFullScreen=""
+                                allowFullScreen
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
                                 title="Pratham Smart Kids Location"
-                                suppressHydrationWarning
                             ></iframe>
                         </div>
                     </motion.div>
@@ -183,7 +182,7 @@ export default function Contact() {
                         transition={{ duration: 0.6 }}
                     >
                         <form className={styles.form} onSubmit={handleSubmit}>
-                            <h3 className={styles.formTitle}>Admission Inquiry Form</h3>
+                            <h3 className={styles.formTitle}>Admission Enquiry Form</h3>
 
                             <div className={styles.formGroup}>
                                 <label htmlFor="name">Parent/Guardian Name *</label>
@@ -194,7 +193,7 @@ export default function Contact() {
                                     value={formData.name}
                                     onChange={handleChange}
                                     required
-                                    placeholder="Enter your name"
+                                    placeholder="e.g. Rahul Sharma"
                                 />
                             </div>
 
@@ -207,7 +206,7 @@ export default function Contact() {
                                     value={formData.phone}
                                     onChange={handleChange}
                                     required
-                                    placeholder="Enter your phone number"
+                                    placeholder="e.g. 9876543210"
                                 />
                             </div>
 
@@ -219,7 +218,7 @@ export default function Contact() {
                                     name="email"
                                     value={formData.email}
                                     onChange={handleChange}
-                                    placeholder="Enter your email"
+                                    placeholder="e.g. parent@gmail.com"
                                 />
                             </div>
 
@@ -248,7 +247,7 @@ export default function Contact() {
                                     value={formData.message}
                                     onChange={handleChange}
                                     rows="4"
-                                    placeholder="Any questions or additional information..."
+                                    placeholder="Tell us about your child or any questions regarding admissions..."
                                 ></textarea>
                             </div>
 
@@ -257,9 +256,13 @@ export default function Contact() {
                                 className={styles.submitBtn}
                                 disabled={isSubmitting}
                             >
-                                <span>{isSubmitting ? 'Submitting...' : 'Submit Inquiry'}</span>
+                                <span>{isSubmitting ? 'Submitting...' : 'Submit Enquiry'}</span>
                                 <Send size={18} />
                             </button>
+
+                            <p style={{ fontSize: '0.82rem', color: 'var(--color-text-light)', marginTop: '0.75rem', textAlign: 'center' }}>
+                                By submitting, you agree to our <a href="/terms" style={{ textDecoration: 'underline' }}>Terms</a> &amp; <a href="/privacy" style={{ textDecoration: 'underline' }}>Privacy Policy</a>.
+                            </p>
                         </form>
                     </motion.div>
                 </div>
