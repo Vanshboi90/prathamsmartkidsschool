@@ -4,37 +4,39 @@ import { motion } from 'framer-motion'
 import { Baby, BookOpen, Users, Heart } from 'lucide-react'
 import styles from './Services.module.css'
 
+const PROGRAMS = [
+    {
+        icon: Baby,
+        title: 'Play Group',
+        age: '2 - 3.5 years',
+        description: 'Introduction to social skills, sensory play, and early learning activities in a nurturing environment.',
+        color: '#A7D8F0'
+    },
+    {
+        icon: BookOpen,
+        title: 'Nursery',
+        age: '3 - 4 years',
+        description: 'Foundation in language, numbers, and creativity through play-based learning methods.',
+        color: '#FFD966'
+    },
+    {
+        icon: Users,
+        title: 'Junior KG',
+        age: '4 - 5 years',
+        description: 'Structured learning in Math, English, and GK with focus on cognitive development.',
+        color: '#B7E4C7'
+    },
+    {
+        icon: Heart,
+        title: 'Senior KG',
+        age: '5 - 6 years',
+        description: 'Advanced preparation for primary school with comprehensive curriculum and life skills.',
+        color: '#FFB5A7'
+    }
+]
+
 export default function Services() {
-    const services = [
-        {
-            icon: Baby,
-            title: 'Play Group',
-            age: '2 - 3.5 years',
-            description: 'Introduction to social skills, sensory play, and early learning activities in a nurturing environment.',
-            color: '#A7D8F0'
-        },
-        {
-            icon: BookOpen,
-            title: 'Nursery',
-            age: '3 - 4 years',
-            description: 'Foundation in language, numbers, and creativity through play-based learning methods.',
-            color: '#FFD966'
-        },
-        {
-            icon: Users,
-            title: 'Junior KG',
-            age: '4 - 5 years',
-            description: 'Structured learning in Math, English, and GK with focus on cognitive development.',
-            color: '#B7E4C7'
-        },
-        {
-            icon: Heart,
-            title: 'Senior KG',
-            age: '5 - 6 years',
-            description: 'Advanced preparation for primary school with comprehensive curriculum and life skills.',
-            color: '#FFB5A7'
-        }
-    ]
+
 
     return (
         <section className={styles.services} id="programs">
@@ -53,7 +55,7 @@ export default function Services() {
                 </motion.div>
 
                 <div className={styles.grid}>
-                    {services.map((service, index) => (
+                    {PROGRAMS.map((service, index) => (
                         <motion.div
                             key={index}
                             className={styles.card}

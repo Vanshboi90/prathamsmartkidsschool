@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, MessageCircle, Send, Clock } from 'lucide-react'
+import { MapPin, Phone, Mail, MessageCircle, Send, Clock, CheckCircle2, AlertCircle } from 'lucide-react'
+import { SITE_CONFIG } from '@/config/siteConfig'
 import styles from './Contact.module.css'
 
 export default function Contact() {
@@ -11,51 +12,45 @@ export default function Contact() {
         phone: '',
         email: '',
         program: '',
-        message: ''
+        message: '',
+        honeypot: '',
     })
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [submitStatus, setSubmitStatus] = useState(null) // 'success' | 'error' | null
+    const [feedback, setFeedback] = useState({ type: null, message: '' })
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         setIsSubmitting(true)
-        setSubmitStatus(null)
+        setFeedback({ type: null, message: '' })
 
         try {
-            const googleSheetsUrl = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL
-
-            if (!googleSheetsUrl) {
-                throw new Error('Google Sheets URL not configured')
-            }
-
-            // Send data to Google Sheets
-            const response = await fetch(googleSheetsUrl, {
+            const res = await fetch('/api/contact', {
                 method: 'POST',
-                mode: 'no-cors', // Google Apps Script requires no-cors
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({
-                    name: formData.name,
-                    phone: formData.phone,
-                    email: formData.email,
-                    program: formData.program,
-                    message: formData.message
-                })
+                body: JSON.stringify(formData),
             })
 
-            // With no-cors, we can't read the response, so we assume success
-            console.log('Form submitted successfully:', formData)
-            setSubmitStatus('success')
-            alert('Thank you for your inquiry! We will contact you soon.')
+            const data = await res.json()
+
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Failed to submit enquiry. Please call us directly.')
+            }
+
+            setFeedback({
+                type: 'success',
+                message: data.message || 'Thank you for your enquiry! We will contact you soon.',
+            })
 
             // Reset form
-            setFormData({ name: '', phone: '', email: '', program: '', message: '' })
-
+            setFormData({ name: '', phone: '', email: '', program: '', message: '', honeypot: '' })
         } catch (error) {
             console.error('Error submitting form:', error)
-            setSubmitStatus('error')
-            alert('Sorry, there was an error submitting your inquiry. Please try calling us directly.')
+            setFeedback({
+                type: 'error',
+                message: error.message || 'There was an error submitting your enquiry. Please call us directly.',
+            })
         } finally {
             setIsSubmitting(false)
         }
@@ -64,7 +59,7 @@ export default function Contact() {
     const handleChange = (e) => {
         setFormData({
             ...formData,
-            [e.target.name]: e.target.value
+            [e.target.name]: e.target.value,
         })
     }
 
@@ -101,9 +96,12 @@ export default function Contact() {
                                     <MapPin size={24} />
                                 </div>
                                 <div>
-                                    <a href="https://maps.app.goo.gl/3TgCmfMgrPNbLdvU8" target="_blank" rel="noopener noreferrer">
+                                    <a href={SITE_CONFIG.address.mapsUrl} target="_blank" rel="noopener noreferrer">
                                         <h4>Address</h4>
-                                        <p>Shri Krishna Park, Sant Tukaram Nagar,<br />Bhosari, Pune - 411039</p>
+                                        <p>
+                                            Shri Krishna Park, Sant Tukaram Nagar,<br />
+                                            {SITE_CONFIG.address.area}, {SITE_CONFIG.address.city} - {SITE_CONFIG.address.postalCode}
+                                        </p>
                                         <p className={styles.landmark}>Opposite Aggarwal Traders</p>
                                     </a>
                                 </div>
@@ -115,8 +113,8 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <h4>Phone</h4>
-                                    <p><a href="tel:9420201438">9420201438</a></p>
-                                    <p><a href="tel:8329238279">8329238279</a></p>
+                                    <p><a href={`tel:${SITE_CONFIG.phone.primary}`}>{SITE_CONFIG.phone.primaryDisplay}</a></p>
+                                    <p><a href={`tel:${SITE_CONFIG.phone.secondary}`}>{SITE_CONFIG.phone.secondaryDisplay}</a></p>
                                 </div>
                             </div>
 
@@ -126,7 +124,7 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <h4>Email</h4>
-                                    <p><a href="mailto:prathamsamrtkids@gmail.com">prathamsamrtkids@gmail.com</a></p>
+                                    <p><a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a></p>
                                 </div>
                             </div>
 
@@ -136,7 +134,10 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <h4>Working Hours</h4>
-                                    <p>Monday - Saturday<br />8:00 AM - 1:00 PM</p>
+                                    <p>
+                                        {SITE_CONFIG.timings.days}<br />
+                                        {SITE_CONFIG.timings.hours}
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -144,7 +145,7 @@ export default function Contact() {
                         {/* Quick Action Buttons */}
                         <div className={styles.quickActions}>
                             <a
-                                href="https://wa.me/919420201438?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20admissions%20at%20Pratham%20Smart%20Kids"
+                                href={`${SITE_CONFIG.socials.whatsapp}?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20admissions%20at%20Pratham%20Smart%20Kids`}
                                 className={styles.whatsappBtn}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -152,7 +153,7 @@ export default function Contact() {
                                 <MessageCircle size={20} />
                                 <span>WhatsApp</span>
                             </a>
-                            <a href="tel:9420201438" className={styles.callBtn}>
+                            <a href={`tel:${SITE_CONFIG.phone.primary}`} className={styles.callBtn}>
                                 <Phone size={20} />
                                 <span>Call Now</span>
                             </a>
@@ -169,6 +170,7 @@ export default function Contact() {
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
                                 title="Pratham Smart Kids Location"
+                                suppressHydrationWarning
                             ></iframe>
                         </div>
                     </motion.div>
@@ -183,6 +185,32 @@ export default function Contact() {
                     >
                         <form className={styles.form} onSubmit={handleSubmit}>
                             <h3 className={styles.formTitle}>Admission Enquiry Form</h3>
+
+                            {/* Inline Feedback Alerts */}
+                            {feedback.type === 'success' && (
+                                <div className={styles.alertSuccess} role="alert">
+                                    <CheckCircle2 size={20} className={styles.alertIcon} />
+                                    <span>{feedback.message}</span>
+                                </div>
+                            )}
+                            {feedback.type === 'error' && (
+                                <div className={styles.alertError} role="alert">
+                                    <AlertCircle size={20} className={styles.alertIcon} />
+                                    <span>{feedback.message}</span>
+                                </div>
+                            )}
+
+                            {/* Hidden Bot Honeypot */}
+                            <input
+                                type="text"
+                                name="honeypot"
+                                value={formData.honeypot}
+                                onChange={handleChange}
+                                tabIndex={-1}
+                                autoComplete="off"
+                                className={styles.honeypot}
+                                aria-hidden="true"
+                            />
 
                             <div className={styles.formGroup}>
                                 <label htmlFor="name">Parent/Guardian Name *</label>
@@ -270,3 +298,4 @@ export default function Contact() {
         </section>
     )
 }
+

@@ -2,22 +2,12 @@
 
 import { Instagram, Youtube } from 'lucide-react'
 import Link from 'next/link'
+import { SITE_CONFIG } from '@/config/siteConfig'
+import { scrollToSection } from '@/utils/scroll'
 import styles from './Footer.module.css'
 
 export default function Footer() {
     const currentYear = new Date().getFullYear()
-
-    const scrollToSection = (id) => {
-        if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-            window.location.href = `/#${id}`
-            return
-        }
-
-        const element = document.getElementById(id)
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' })
-        }
-    }
 
     return (
         <footer id="footer" className={styles.footer}>
@@ -25,28 +15,28 @@ export default function Footer() {
                 <div className={styles.content}>
                     {/* Brand Section */}
                     <div className={styles.brand}>
-                        <h3 className={styles.brandName}>Pratham Smart Kids</h3>
-                        <p className={styles.slogan}>Education for everyone</p>
+                        <h3 className={styles.brandName}>{SITE_CONFIG.name}</h3>
+                        <p className={styles.slogan}>{SITE_CONFIG.tagline}</p>
                         <p className={styles.description}>
-                            Building brighter futures for children since 2012 in Bhosari, Pune.
+                            Building brighter futures for children since {SITE_CONFIG.yearEstablished} in {SITE_CONFIG.address.area}, {SITE_CONFIG.address.city}.
                         </p>
                         <div className={styles.socialLinks}>
                             <a
-                                href="https://www.instagram.com/kamalbhume"
+                                href={SITE_CONFIG.socials.instagram}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.socialLink}
-                                aria-label="Visit Pratham Smart Kids on Instagram"
+                                aria-label={`Visit ${SITE_CONFIG.name} on Instagram`}
                             >
                                 <Instagram size={22} />
                                 <span>Follow us on Instagram</span>
                             </a>
                             <a
-                                href="https://www.youtube.com/@PrathamSmartKidsSchool"
+                                href={SITE_CONFIG.socials.youtube}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.youtubeLink}
-                                aria-label="Subscribe to Pratham Smart Kids on YouTube"
+                                aria-label={`Subscribe to ${SITE_CONFIG.name} on YouTube`}
                             >
                                 <Youtube size={22} />
                                 <span>Subscribe on YouTube</span>
@@ -83,10 +73,9 @@ export default function Footer() {
                     <div className={styles.links}>
                         <h4 className={styles.linkTitle}>Our Programs</h4>
                         <ul className={styles.linkList}>
-                            <li>Play Group (2-3.5 years)</li>
-                            <li>Nursery (3-4 years)</li>
-                            <li>Junior KG (4-5 years)</li>
-                            <li>Senior KG (5-6 years)</li>
+                            {SITE_CONFIG.programs.map((prog) => (
+                                <li key={prog.id}>{prog.name} ({prog.age})</li>
+                            ))}
                         </ul>
                     </div>
 
@@ -95,18 +84,18 @@ export default function Footer() {
                         <h4 className={styles.linkTitle}>Contact Us</h4>
                         <ul className={styles.linkList}>
                             <li>
-                                <a href="tel:9420201438">📞 9420201438</a>
+                                <a href={`tel:${SITE_CONFIG.phone.primary}`}>📞 {SITE_CONFIG.phone.primaryDisplay}</a>
                             </li>
                             <li>
-                                <a href="tel:8329238279">📞 8329238279</a>
+                                <a href={`tel:${SITE_CONFIG.phone.secondary}`}>📞 {SITE_CONFIG.phone.secondaryDisplay}</a>
                             </li>
                             <li>
-                                <a href="mailto:prathamsamrtkids@gmail.com">
-                                    ✉️ prathamsamrtkids@gmail.com
+                                <a href={`mailto:${SITE_CONFIG.email}`}>
+                                    ✉️ {SITE_CONFIG.email}
                                 </a>
                             </li>
-                            <li>🕐 Mon-Sat: 8:00 AM - 1:00 PM</li>
-                            <li>📍 Bhosari, Pune - 411039</li>
+                            <li>🕐 {SITE_CONFIG.timings.display}</li>
+                            <li>📍 {SITE_CONFIG.address.area}, {SITE_CONFIG.address.city} - {SITE_CONFIG.address.postalCode}</li>
                         </ul>
                     </div>
                 </div>
@@ -114,7 +103,7 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className={styles.bottom}>
                     <p className={styles.copyright}>
-                        © {currentYear} Pratham Smart Kids. All rights reserved.
+                        © {currentYear} {SITE_CONFIG.name}. All rights reserved.
                     </p>
                     <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.875rem' }}>
                         <Link href="/terms" style={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none' }}>
@@ -130,3 +119,4 @@ export default function Footer() {
         </footer>
     )
 }
+

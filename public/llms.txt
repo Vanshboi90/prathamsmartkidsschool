@@ -36,3 +36,7 @@ Pratham Smart Kids (PSK) is a well-established preschool based in Bhosari, Pune.
 - [Location on Google Maps](https://maps.app.goo.gl/3TgCmfMgrPNbLdvU8)
 - [Instagram Channel](https://www.instagram.com/kamalbhume)
 - [YouTube Channel](https://www.youtube.com/@PrathamSmartKidsSchool)
+
+## Optional
+- [Full Knowledge Guide & FAQs](https://prathamsmartkids.vercel.app/llms-full.txt): Detailed school curriculum breakdown, pedagogy, admissions criteria, and frequently asked questions.
+

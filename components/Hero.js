@@ -2,23 +2,11 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, Calendar } from 'lucide-react'
+import { SITE_CONFIG } from '@/config/siteConfig'
+import { scrollToSection } from '@/utils/scroll'
 import styles from './Hero.module.css'
 
 export default function Hero() {
-    const scrollToContact = () => {
-        const element = document.getElementById('contact')
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' })
-        }
-    }
-
-    const scrollToAbout = () => {
-        const element = document.getElementById('about')
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' })
-        }
-    }
-
     return (
         <section className={styles.hero} id="home">
             <div className={styles.overlay}></div>
@@ -45,7 +33,7 @@ export default function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.4, duration: 0.8 }}
                     >
-                        Welcome to <span className={styles.highlight}>Pratham Smart Kids</span>
+                        Welcome to <span className={styles.highlight}>{SITE_CONFIG.name}</span>
                     </motion.h1>
 
                     <motion.p
@@ -54,7 +42,7 @@ export default function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6, duration: 0.8 }}
                     >
-                        Education for everyone. Building brighter futures for children aged 2-6 years in Bhosari, Pune.
+                        {SITE_CONFIG.tagline}. Building brighter futures for children aged 2-6 years in {SITE_CONFIG.address.area}, {SITE_CONFIG.address.city}.
                     </motion.p>
 
                     <motion.div
@@ -63,11 +51,19 @@ export default function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.8, duration: 0.8 }}
                     >
-                        <button onClick={scrollToContact} className={styles.primaryBtn} aria-label="Enquire Now about preschool admissions">
+                        <button
+                            onClick={() => scrollToSection('contact')}
+                            className={styles.primaryBtn}
+                            aria-label="Enquire Now about preschool admissions"
+                        >
                             <span>Enquire Now</span>
                             <ArrowRight size={20} />
                         </button>
-                        <button onClick={scrollToAbout} className={styles.secondaryBtn}>
+                        <button
+                            onClick={() => scrollToSection('about')}
+                            className={styles.secondaryBtn}
+                            aria-label="Learn more about our school"
+                        >
                             Learn More
                         </button>
                     </motion.div>

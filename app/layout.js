@@ -1,4 +1,6 @@
+import Script from 'next/script'
 import { Open_Sans, Poppins } from 'next/font/google'
+import { SITE_CONFIG } from '@/config/siteConfig'
 import './globals.css'
 
 const openSans = Open_Sans({
@@ -15,13 +17,13 @@ const poppins = Poppins({
 })
 
 export const metadata = {
-    metadataBase: new URL('https://prathamsmartkids.vercel.app'),
+    metadataBase: new URL(SITE_CONFIG.domain),
     title: {
-        default: 'Pratham Smart Kids | Best Preschool & Daycare in Bhosari, Pune',
-        template: '%s | Pratham Smart Kids',
+        default: `${SITE_CONFIG.name} | Best Preschool & Daycare in ${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}`,
+        template: `%s | ${SITE_CONFIG.name}`,
     },
     description:
-        'Pratham Smart Kids (PSK) offers joyful, high-quality preschool education, Play Group, Nursery, Jr KG & Sr KG in Bhosari, Pune. Montessori-trained teachers, trilingual learning, and safe environment. Enquire now for admissions!',
+        `${SITE_CONFIG.name} (${SITE_CONFIG.shortName}) offers joyful, high-quality preschool education, Play Group, Nursery, Jr KG & Sr KG in ${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}. Montessori-trained teachers, trilingual learning, and safe environment. Enquire now for admissions!`,
     keywords: [
         'preschool in Bhosari',
         'best preschool in Bhosari Pune',
@@ -35,9 +37,9 @@ export const metadata = {
         'early childhood education Pune',
         'preschool Sant Tukaram Nagar Bhosari',
     ],
-    authors: [{ name: 'Pratham Smart Kids', url: 'https://prathamsmartkids.vercel.app' }],
-    creator: 'Pratham Smart Kids',
-    publisher: 'Pratham Smart Kids',
+    authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.domain }],
+    creator: SITE_CONFIG.name,
+    publisher: SITE_CONFIG.name,
     alternates: {
         canonical: '/',
     },
@@ -50,17 +52,17 @@ export const metadata = {
         apple: '/logo1.png',
     },
     openGraph: {
-        title: 'Pratham Smart Kids | Quality Preschool Education in Bhosari, Pune',
+        title: `${SITE_CONFIG.name} | Quality Preschool Education in ${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}`,
         description:
-            'Building brighter futures for children aged 2-6 years. Play Group, Nursery, Jr KG & Sr KG. Admissions open in Bhosari, Pune.',
-        url: 'https://prathamsmartkids.vercel.app',
-        siteName: 'Pratham Smart Kids',
+            `Building brighter futures for children aged 2-6 years. Play Group, Nursery, Jr KG & Sr KG. Admissions open in ${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}.`,
+        url: SITE_CONFIG.domain,
+        siteName: SITE_CONFIG.name,
         images: [
             {
                 url: '/socialshare.png',
                 width: 1200,
                 height: 630,
-                alt: 'Pratham Smart Kids Preschool Bhosari Pune',
+                alt: `${SITE_CONFIG.name} Preschool ${SITE_CONFIG.address.area} ${SITE_CONFIG.address.city}`,
             },
         ],
         locale: 'en_IN',
@@ -68,9 +70,9 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Pratham Smart Kids | Best Preschool in Bhosari, Pune',
+        title: `${SITE_CONFIG.name} | Best Preschool in ${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}`,
         description:
-            'Building brighter futures for children aged 2-6 years. Admissions open for Play Group, Nursery, Jr KG & Sr KG in Bhosari, Pune.',
+            `Building brighter futures for children aged 2-6 years. Admissions open for Play Group, Nursery, Jr KG & Sr KG in ${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}.`,
         images: ['/socialshare.png'],
     },
     robots: {
@@ -84,34 +86,37 @@ export const metadata = {
             'max-snippet': -1,
         },
     },
+    verification: {
+        google: 'TB8nP5VfphGDolmF9c9Gk7bTh6LBLHu4375735uthAQ',
+    },
 }
 
 const localBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': ['Preschool', 'School', 'LocalBusiness'],
-    name: 'Pratham Smart Kids',
-    alternateName: ['PSK School', 'Pratham Smart Kids School Bhosari'],
+    name: SITE_CONFIG.name,
+    alternateName: [`${SITE_CONFIG.shortName} School`, `${SITE_CONFIG.legalName} ${SITE_CONFIG.address.area}`],
     description:
-        'Pratham Smart Kids offers quality preschool education, Play Group, Nursery, Junior KG, and Senior KG in Bhosari, Pune.',
-    url: 'https://prathamsmartkids.vercel.app/',
-    logo: 'https://prathamsmartkids.vercel.app/logo1.png',
-    image: 'https://prathamsmartkids.vercel.app/socialshare.png',
-    telephone: ['+91-9420201438', '+91-8329238279'],
-    email: 'prathamsamrtkids@gmail.com',
+        `${SITE_CONFIG.name} offers quality preschool education, Play Group, Nursery, Junior KG, and Senior KG in ${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}.`,
+    url: `${SITE_CONFIG.domain}/`,
+    logo: `${SITE_CONFIG.domain}/logo1.png`,
+    image: `${SITE_CONFIG.domain}/socialshare.png`,
+    telephone: [SITE_CONFIG.phone.primaryDisplay, SITE_CONFIG.phone.secondaryDisplay],
+    email: SITE_CONFIG.email,
     address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Shri Krishna Park, Sant Tukaram Nagar, Opposite Aggarwal Traders',
-        addressLocality: 'Bhosari, Pune',
-        addressRegion: 'Maharashtra',
-        postalCode: '411039',
+        streetAddress: SITE_CONFIG.address.street,
+        addressLocality: `${SITE_CONFIG.address.area}, ${SITE_CONFIG.address.city}`,
+        addressRegion: SITE_CONFIG.address.state,
+        postalCode: SITE_CONFIG.address.postalCode,
         addressCountry: 'IN',
     },
     geo: {
         '@type': 'GeoCoordinates',
-        latitude: 18.6279809,
-        longitude: 73.8639729,
+        latitude: SITE_CONFIG.address.geo.latitude,
+        longitude: SITE_CONFIG.address.geo.longitude,
     },
-    hasMap: 'https://maps.app.goo.gl/3TgCmfMgrPNbLdvU8',
+    hasMap: SITE_CONFIG.address.mapsUrl,
     openingHoursSpecification: [
         {
             '@type': 'OpeningHoursSpecification',
@@ -122,12 +127,12 @@ const localBusinessSchema = {
     ],
     founder: {
         '@type': 'Person',
-        name: 'Kamal Sunil Bhume',
+        name: SITE_CONFIG.founder,
     },
-    foundingDate: '2012',
+    foundingDate: String(SITE_CONFIG.yearEstablished),
     sameAs: [
-        'https://www.instagram.com/kamalbhume',
-        'https://www.youtube.com/@PrathamSmartKidsSchool',
+        SITE_CONFIG.socials.instagram,
+        SITE_CONFIG.socials.youtube,
     ],
     priceRange: '₹₹',
 }
@@ -138,34 +143,34 @@ const faqSchema = {
     mainEntity: [
         {
             '@type': 'Question',
-            name: 'What programs are offered at Pratham Smart Kids in Bhosari?',
+            name: `What programs are offered at ${SITE_CONFIG.name} in ${SITE_CONFIG.address.area}?`,
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Pratham Smart Kids offers four comprehensive early childhood programs: Play Group (ages 2 to 3.5), Nursery (ages 3 to 4), Junior KG (ages 4 to 5), and Senior KG (ages 5 to 6).',
+                text: `${SITE_CONFIG.name} offers four comprehensive early childhood programs: Play Group (ages 2 to 3.5), Nursery (ages 3 to 4), Junior KG (ages 4 to 5), and Senior KG (ages 5 to 6).`,
             },
         },
         {
             '@type': 'Question',
-            name: 'Where is Pratham Smart Kids preschool located in Pune?',
+            name: `Where is ${SITE_CONFIG.name} preschool located in ${SITE_CONFIG.address.city}?`,
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Pratham Smart Kids is located at Shri Krishna Park, Sant Tukaram Nagar, Opposite Aggarwal Traders, Bhosari, Pune, Maharashtra 411039.',
+                text: `${SITE_CONFIG.name} is located at ${SITE_CONFIG.address.full}.`,
             },
         },
         {
             '@type': 'Question',
-            name: 'What are the school timings and contact numbers for Pratham Smart Kids?',
+            name: `What are the school timings and contact numbers for ${SITE_CONFIG.name}?`,
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'The school operates Monday to Saturday from 8:00 AM to 1:00 PM. Parents can reach out at 9420201438 or 8329238279, or email prathamsamrtkids@gmail.com.',
+                text: `The school operates ${SITE_CONFIG.timings.days} from ${SITE_CONFIG.timings.hours}. Parents can reach out at ${SITE_CONFIG.phone.primaryDisplay} or ${SITE_CONFIG.phone.secondaryDisplay}, or email ${SITE_CONFIG.email}.`,
             },
         },
         {
             '@type': 'Question',
-            name: 'How can parents submit an admission enquiry for Pratham Smart Kids?',
+            name: `How can parents submit an admission enquiry for ${SITE_CONFIG.name}?`,
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Parents can fill out the online admission enquiry form at https://prathamsmartkids.vercel.app/#contact, connect via WhatsApp (+91 9420201438), or visit the campus in Bhosari.',
+                text: `Parents can fill out the online admission enquiry form at ${SITE_CONFIG.domain}/#contact, connect via WhatsApp (+${SITE_CONFIG.phone.whatsapp}), or visit the campus in ${SITE_CONFIG.address.area}.`,
             },
         },
     ],
@@ -179,6 +184,7 @@ export default function RootLayout({ children }) {
                 <link rel="icon" href="/favicon.ico" sizes="any" />
                 <link rel="icon" href="/logo1.ico" sizes="any" />
                 <link rel="apple-touch-icon" href="/logo1.png" />
+                <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
                 {/* Local Business & School Schema for SEO/GEO */}
                 <script
                     type="application/ld+json"
@@ -190,7 +196,22 @@ export default function RootLayout({ children }) {
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
                 />
             </head>
-            <body>{children}</body>
+            <body>
+                {/* Google tag (gtag.js) */}
+                <Script
+                    src="https://www.googletagmanager.com/gtag/js?id=G-E8FZY87Q1B"
+                    strategy="afterInteractive"
+                />
+                <Script id="google-analytics" strategy="afterInteractive">
+                    {`
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('js', new Date());
+                        gtag('config', 'G-E8FZY87Q1B');
+                    `}
+                </Script>
+                {children}
+            </body>
         </html>
     )
 }
